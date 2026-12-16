@@ -116,6 +116,10 @@ export default function BlogPost({ slug = "quanto-investir-em-anuncios", navigat
               {post.readTime}
             </span>
           </div>
+
+          {post.updateNote && (
+            <p className="text-sm italic text-slate-400">{post.updateNote}</p>
+          )}
         </div>
       </section>
 
@@ -165,6 +169,12 @@ export default function BlogPost({ slug = "quanto-investir-em-anuncios", navigat
                   ))}
                 </ul>
               )}
+
+              {section.afterList?.map((paragraph, aIdx) => (
+                <p key={`after-${aIdx}`} className="text-slate-300 font-medium leading-relaxed">
+                  {paragraph}
+                </p>
+              ))}
             </div>
           ))}
 

@@ -16,6 +16,10 @@ export interface BlogPostItem {
   title: string;
   excerpt: string;
   date: string;
+  /** Data da última atualização de conteúdo, no mesmo formato de date (ex.: "16 Dezembro, 2026"). Vira o dateModified do schema. */
+  updated?: string;
+  /** Aviso de atualização mostrado abaixo do título. */
+  updateNote?: string;
   category: "Tráfego Pago" | "Gestão & Dados" | "Automação & CRM" | "SEO & Conversão" | "Estratégia";
   readTime: string;
   image: string;
@@ -28,6 +32,8 @@ export interface BlogPostItem {
     heading: string;
     content: string[];
     list?: string[];
+    /** Parágrafos depois da lista. */
+    afterList?: string[];
   }[];
   faqs?: { q: string; a: string }[];
   /** Fontes do post. Com url vira link; sem url, só texto (ex.: e-mail recebido). */
@@ -41,6 +47,8 @@ export const BLOG_POSTS: BlogPostItem[] = [
     title: "Ajuste local do Google Ads: 2,9% a mais em 2027 e o que fazer",
     excerpt: "O Google Ads cobra 2,9% de ajuste local a partir de 1º/01/2027 nas contas faturadas no Brasil. Veja quem paga, o efeito na conta pré-paga e o que fazer.",
     date: "24 Novembro, 2026",
+    updated: "16 Dezembro, 2026",
+    updateNote: "Atualizado em 16/12/2026: incluímos a conta com CBS e IBS.",
     category: "Tráfego Pago",
     readTime: "6 min de leitura",
     image: blogAjusteLocal, // provisória: trocar pela capa "2,9%" quando a Sarah entregar
@@ -48,7 +56,7 @@ export const BLOG_POSTS: BlogPostItem[] = [
     authorRole: "Fundador & Diretor de Estratégia",
     authorAvatar: wesleyAvatar,
     featured: false,
-    intro: "Resposta curta: o ajuste local do Google Ads (nome oficial: Ajuste Local de Preços de Anúncios) é uma cobrança de 2,9% sobre o custo de publicidade de toda conta faturada pelo Google Brasil em reais, a partir de 1º de janeiro de 2027. Na conta pós-paga, ele vem numa linha separada da fatura; na pré-paga (Pix, boleto ou cartão), sai do saldo. Não há nada para configurar, mas o orçamento de 2027 precisa contar com ele, e o IBS e a CBS incidem sobre o valor já com o ajuste.",
+    intro: "Resposta curta: o ajuste local do Google Ads (nome oficial: Ajuste Local de Preços de Anúncios) é uma cobrança de 2,9% sobre o custo de publicidade de toda conta faturada pelo Google Brasil em reais, a partir de 1º de janeiro de 2027. Na conta pós-paga, ele vem numa linha separada da fatura; na pré-paga (Pix, boleto ou cartão), sai do saldo. Não há nada para configurar, mas o orçamento de 2027 precisa contar com ele, e o IBS e a CBS incidem sobre o valor já com o ajuste. Somando os dois, a simulação com a alíquota de demonstração do Google chega perto de 15% a mais (cerca de 14,6%) para quem não toma crédito tributário.",
     sections: [
       {
         heading: "1. O que é o ajuste local do Google Ads",
@@ -99,7 +107,25 @@ export const BLOG_POSTS: BlogPostItem[] = [
         ],
       },
       {
-        heading: "5. Conta pré-paga: o saldo rende menos",
+        heading: "5. E com a CBS e o IBS? A conta completa",
+        content: [
+          "A Folha de S.Paulo (reportagem de Eduardo Cucolo, Folhapress, republicada em 07/12/2026) somou o ajuste com os novos tributos e chegou a um custo quase 15% maior para os anúncios. A conta abaixo mostra de onde vem esse número, no mesmo escritório de R$ 3.000 por mês.",
+          "Ela usa a alíquota de 11,4% que o próprio Google usa no exemplo da Central de Ajuda, marcado como \"apenas para fins de demonstração\". A alíquota definitiva da CBS e do IBS ainda não foi definida: a Folha cita CBS de 11,3% e IBS de 0,1% e diz que o número ainda é discutido no Congresso. Trate a conta como simulação, não como o valor que vai sair na sua fatura."
+        ],
+        list: [
+          "Investimento em anúncios: R$ 3.000,00 por mês",
+          "Ajuste local de 2,9%: R$ 87,00, o que leva a R$ 3.087,00",
+          "CBS/IBS simulados a 11,4% sobre R$ 3.087,00: R$ 351,92",
+          "Total do mês: R$ 3.438,92, ou R$ 438,92 a mais (cerca de 14,6%)",
+          "A mais no ano: R$ 5.267,04",
+          "Custo por contato: R$ 60,00 hoje, R$ 61,74 só com o ajuste e R$ 68,78 com o imposto simulado"
+        ],
+        afterList: [
+          "Quanto desse total vira custo de verdade depende do regime tributário da empresa. Segundo a reportagem da Folha, empresas do Simples Nacional, MEI e pessoa física arcam com tudo, porque não tomam crédito tributário. Já empresas do Lucro Presumido, do Lucro Real e do Simples híbrido podem se creditar dos tributos pagos. A página do Google não trata desse ponto, então confirme com o seu contador como fica no caso da sua empresa."
+        ]
+      },
+      {
+        heading: "6. Conta pré-paga: o saldo rende menos",
         content: [
           "Muito pequeno anunciante paga o Google Ads antes, por Pix, boleto ou cartão. Nesse caso, o ajuste é descontado do saldo. Na prática, o mesmo depósito compra menos anúncio.",
           "O exemplo da própria Central de Ajuda, que o Google marca como \"apenas para fins de demonstração\", usa uma alíquota simulada de 11,4% para CBS/IBS: um depósito de R$ 100 vira R$ 88,09 de saldo disponível para anúncios. Dois efeitos disso:"
@@ -110,13 +136,13 @@ export const BLOG_POSTS: BlogPostItem[] = [
         ]
       },
       {
-        heading: "6. O que fazer agora na sua conta",
+        heading: "7. O que fazer agora na sua conta",
         content: [],
         list: [
-          "Refaça o orçamento de 2027. Some 2,9% à verba de Google Ads e deixe uma margem para CBS/IBS até a alíquota sair. Se o teto do mês é fixo, divida por 1,029 para achar quanto pode ir para as campanhas (R$ 3.000 ÷ 1,029 = R$ 2.915,45).",
+          "Refaça o orçamento de 2027. Some 2,9% à verba de Google Ads e deixe uma margem para CBS/IBS até a alíquota sair. Se o teto do mês é fixo, divida por 1,029 para achar quanto pode ir para as campanhas só com o ajuste (R$ 3.000 ÷ 1,029 = R$ 2.915,45). Com o imposto simulado de 11,4%, divida também por 1,114 (R$ 3.000 ÷ 1,029 ÷ 1,114 = cerca de R$ 2.617).",
           "Ajuste as metas de custo. Custo por contato, por lead e por contrato sobem 2,9% sem a campanha piorar. Atualize as metas e os lances de CPA e ROAS desejados para não ler esse aumento como queda de desempenho.",
           "Recalcule o depósito das contas pré-pagas. Deposite já contando com o ajuste e os impostos, ou programe um depósito extra no meio do mês para a campanha não parar.",
-          "Avise o financeiro e o contador. O ajuste não aparece separado na nota fiscal. Quem confere a NF contra o painel do Google vai ver uma diferença e precisa saber de onde ela vem.",
+          "Avise o financeiro e o contador. O ajuste não aparece separado na nota fiscal. Quem confere a NF contra o painel do Google vai ver uma diferença e precisa saber de onde ela vem. Pergunte também ao contador se a sua empresa toma crédito de CBS e IBS: é isso que define se o imposto pesa inteiro no custo do anúncio.",
           "Confira a fatura de janeiro. Em Faturamento > Transações, veja se o ajuste apareceu e se bate com 2,9% do custo do mês."
         ]
       }
@@ -126,14 +152,16 @@ export const BLOG_POSTS: BlogPostItem[] = [
       { q: "Excluir locais da campanha evita o ajuste de 2,9%?", a: "Não. O ajuste depende de quem fatura a conta (Google Brasil, em reais), e não de onde os anúncios aparecem. Uma campanha mostrada só numa cidade paga o ajuste do mesmo jeito." },
       { q: "Como fica o ajuste na conta pré-paga (Pix, boleto ou cartão)?", a: "O ajuste é descontado do saldo disponível, então o mesmo depósito compra menos anúncio. Se o saldo já tiver sido usado, o valor em aberto é descontado do próximo depósito." },
       { q: "O ajuste aparece na nota fiscal?", a: "Não como linha separada. Ele entra no valor do serviço de publicidade, e os impostos são calculados sobre esse total. Na fatura das contas pós-pagas, ele aparece separado." },
-      { q: "O ajuste local é o mesmo que o IBS e a CBS?", a: "Não. São duas coisas diferentes que começam no mesmo dia. O ajuste de 2,9% é do Google; CBS e IBS são tributos da reforma tributária, calculados sobre o valor que já inclui o ajuste." },
+      { q: "O ajuste local é o mesmo que o IBS e a CBS?", a: "Não. São duas coisas diferentes que começam no mesmo dia. O ajuste de 2,9% é do Google; CBS e IBS são tributos da reforma tributária, calculados sobre o valor que já inclui o ajuste. Numa simulação com a alíquota de 11,4% que o Google usa só como exemplo, R$ 3.000 em anúncios viram R$ 3.087,00 com o ajuste e R$ 3.438,92 com os tributos." },
+      { q: "Quanto o Google Ads fica mais caro em 2027 somando ajuste e impostos?", a: "Na simulação com a alíquota de 11,4% que o Google usa só como exemplo, cerca de 14,6% para quem não toma crédito tributário: R$ 3.000 em anúncios viram R$ 3.438,92 por mês. A Folha de S.Paulo chegou a quase 15%. A alíquota definitiva da CBS e do IBS ainda não foi definida, e, segundo a Folha, empresas do Lucro Presumido, do Lucro Real e do Simples híbrido podem se creditar dos tributos. Confirme com o seu contador." },
       { q: "O ajuste de 2,9% vale para o Meta Ads?", a: "Não. É um ajuste do Google, para Google Ads, DV360 e Reservas do YouTube. O próprio aviso diz que outras plataformas e serviços do Google não são afetados." },
       { q: "Preciso mudar alguma configuração na conta?", a: "Não. O Google aplica o ajuste sozinho. O que muda é o seu planejamento: orçamento, metas de custo e depósitos." }
     ],
     summary: "O aumento é pequeno, mas é certo e começa em 1º de janeiro. Quem refaz o orçamento agora entra em 2027 com as metas certas; quem deixa para depois vai achar que a campanha piorou em janeiro, quando o que mudou foi o preço. Se você quer que a gente revise a sua conta do Google Ads para 2027 (orçamento, metas de custo e depósitos), fale com a Canguru pelo WhatsApp. Para escritórios de advocacia, o Diagnóstico do Google (R$ 690, entregue em 48h) já inclui essa revisão.",
     sources: [
       { label: "Google Ads, Central de Ajuda: Ajuste Local de Preços de Anúncios no Brasil", url: "https://support.google.com/google-ads/answer/18857390?hl=pt-BR" },
-      { label: "Google Payments: e-mail \"Google Ads, DV360 e Reservas do YouTube: ajuste na sua conta no Brasil a partir de 1º de janeiro de 2027\", recebido pela Canguru Digital em 16/11/2026." }
+      { label: "Google Payments: e-mail \"Google Ads, DV360 e Reservas do YouTube: ajuste na sua conta no Brasil a partir de 1º de janeiro de 2027\", recebido pela Canguru Digital em 16/11/2026." },
+      { label: "Folha de S.Paulo (Folhapress), Eduardo Cucolo, reportagem sobre o aumento de preço dos anúncios do Google em 2027, republicada em 07/12/2026" }
     ]
   },
   {

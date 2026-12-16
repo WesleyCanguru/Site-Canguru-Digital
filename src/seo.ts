@@ -272,6 +272,7 @@ export function getRouteMeta(currentRoute: Route): RouteMeta {
           type = "article";
           image = absoluteUrl(post.image) || DEFAULT_OG_IMAGE;
           const published = postDateToIso(post.date) || "2026-07-21T10:10:00-03:00";
+          const modified = (post.updated && postDateToIso(post.updated)) || published;
           jsonLd = {
             "@context": "https://schema.org",
             "@graph": [
@@ -291,7 +292,7 @@ export function getRouteMeta(currentRoute: Route): RouteMeta {
                 },
                 "publisher": ORG_REF,
                 "datePublished": published,
-                "dateModified": published
+                "dateModified": modified
               },
               ...(post.faqs && post.faqs.length
                 ? [{
